@@ -12,15 +12,23 @@ public class Main {
     public static void main(String[] args) {
         while (true) {
             System.out.println("\n===== AIRLINE PERFORMANCE ANALYSIS SYSTEM =====");
+            System.out.println();
             System.out.println("1. View all flights");
+            System.out.println();
             System.out.println("2. Rank airlines by punctuality");
+            System.out.println();
             System.out.println("3. Rank airlines by ticket price");
+            System.out.println();
             System.out.println("4. Search an airline");
+            System.out.println();
             System.out.println("5. Find cheapest flights on a route");
-            System.out.println("6. Add a new flight");
+            System.out.println();
+            System.out.println("6. Add Flight Experience");
+            System.out.println();
             System.out.println("7. Exit");
-
+            System.out.println();
             String choice = readText("Enter your choice: ");
+            System.out.println();
 
             try {
                 switch (choice) {
@@ -71,7 +79,16 @@ public class Main {
             return Double.compare(a.getAveragePrice(), b.getAveragePrice());
         });
         System.out.println("\nMost punctual airlines first:");
-        printStats(list);
+        printPunctualityStats(list);
+    }
+    static void printPunctualityStats(ArrayList<AirlineStats> list) {
+        System.out.printf("%-5s %-12s %8s %12s%n",
+                "Rank", "Airline", "Flights", "Delay Rate");
+        int rank = 1;
+        for (AirlineStats s : list) {
+            System.out.printf("%-5d %-12s %8d %11.1f%%%n",
+                    rank++, s.airline, s.totalFlights, s.getDelayRate());
+        }
     }
 
     // Lowest average price first
